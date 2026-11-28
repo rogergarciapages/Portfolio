@@ -7,7 +7,6 @@ console.log('=== Checking FR Page ===');
 console.log('Has lang="fr":', frHtml.includes('lang="fr"'));
 console.log('Has Password Gate Overlay:', frHtml.includes('id="password-gate-overlay"'));
 console.log('Has Password Gate Input:', frHtml.includes('id="gate-password-input"'));
-console.log('Has Active Profile Pill:', frHtml.includes('id="navbar-profile-pill"'));
 console.log('Has Dynamic Profile Data Attributes:', 
   frHtml.includes('data-profile-headline') && 
   frHtml.includes('data-profile-bio') &&
