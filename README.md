@@ -24,6 +24,12 @@ The portfolio includes a stealth password gateway modal designed to intrigue rec
 
 *Stealth URL Guarantee:* The URL always remains clean (`https://roger.oncewerehumans.com/` or `/en`). Even if an access code is passed via URL parameter (`?code=4855`), the system extracts it silently into `sessionStorage` and immediately sanitizes the address bar via `window.history.replaceState()`.
 
+### 🔄 Reset & Profile Testing Endpoint
+To easily test, view, and switch between profiles, visit `/reset`:
+- **Endpoint:** `https://roger.oncewerehumans.com/reset` (or local `http://localhost:4321/reset`)
+- **Action:** Immediately clears `sessionStorage` and redirects back to the login modal, allowing instant re-entry with any of the 4 access codes.
+- Also available as a discreet link in the footer (*« Réinitialiser la session d'accès »* / *« Reset access session »*) for Swiss nLPD & GDPR transparency and user data control.
+
 ---
 
 ## ⚡ Tech Stack & Architecture

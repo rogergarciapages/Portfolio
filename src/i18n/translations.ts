@@ -182,7 +182,10 @@ export const translations = {
       swissRomande: "Suisse Romande (Genève · Lausanne · Vaud)",
       legalStatus: "Ressortissant UE/EFTA · Mobilité Suisse Romande Mai 2027",
       builtWith: "Conçu avec Astro, TypeScript & Tailwind CSS dans le respect des standards typographiques suisses.",
-      privacyNote: "Ce site respecte scrupuleusement la loi fédérale suisse sur la protection des données (LPD) et le RGPD."
+      privacyTitle: "Protection des Données & Conformité Légale (Suisse nLPD & UE RGPD)",
+      privacyNote: "Ce site respecte scrupuleusement la loi fédérale suisse sur la protection des données (nLPD) et le RGPD européen. Aucun cookie tiers ni traceur publicitaire n'est utilisé. Les données d'accès sont stockées localement en mémoire de session (sessionStorage) sur votre terminal et peuvent être révoquées à tout moment.",
+      analyticsNote: "Mesures d'audience souveraines et anonymes hébergées sur une instance privée d'Umami Analytics (sans cookies, conforme nLPD/RGPD).",
+      resetSession: "Réinitialiser la session d'accès"
     },
     contact: {
       sectionBadge: "Disponibilité & Contact",
@@ -380,7 +383,10 @@ export const translations = {
       swissRomande: "Western Switzerland (Geneva · Lausanne · Vaud)",
       legalStatus: "EU/EFTA Citizen · Western Switzerland Relocation May 2027",
       builtWith: "Engineered with Astro, TypeScript & Tailwind CSS following Swiss International Typographic principles.",
-      privacyNote: "This website strictly adheres to the Swiss Federal Act on Data Protection (FADP) and the GDPR."
+      privacyTitle: "Data Protection & Legal Compliance (Swiss FADP / nFADP & EU GDPR)",
+      privacyNote: "This website strictly adheres to the Swiss Federal Act on Data Protection (FADP/nFADP) and the EU General Data Protection Regulation (GDPR). Zero third-party tracking cookies or advertising pixels are used. Access authorization tokens reside strictly in local session storage (sessionStorage) on your device and can be revoked at any time.",
+      analyticsNote: "Sovereign, anonymous audience metrics hosted on a private Umami Analytics instance (cookie-free, FADP/GDPR compliant).",
+      resetSession: "Reset access session"
     },
     contact: {
       sectionBadge: "Availability & Inquiries",

@@ -1,0 +1,49 @@
+---
+// Reset endpoint: clears authentication session and redirects back to password login
+---
+<!doctype html>
+<html lang="fr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Réinitialisation de la session · Roger Garcia Pagès</title>
+    <script is:inline>
+      try {
+        sessionStorage.removeItem('rgp_profile');
+        sessionStorage.clear();
+      } catch (e) {
+        console.error('Session clearance error:', e);
+      }
+      // Redirect back to home where password gate will be active
+      setTimeout(function() {
+        window.location.replace('/');
+      }, 300);
+    </script>
+  </head>
+  <body class="bg-[#0B0F19] text-white flex items-center justify-center min-h-screen font-sans p-4 antialiased">
+    <div class="max-w-sm w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 text-center shadow-2xl">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-blue-950/80 border border-blue-800 flex items-center justify-center text-sky-400">
+        <svg class="w-6 h-6 animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
+      </div>
+      <h1 class="text-base font-bold text-white mb-1">
+        Réinitialisation de la session
+      </h1>
+      <p class="text-xs text-slate-400 mb-4 font-mono">
+        Purge des données locales & retour à l'écran d'accès...
+      </p>
+      <div class="text-[11px] text-slate-500 font-mono">
+        Protection des données LPD & RGPD
+      </div>
+      <noscript>
+        <div class="mt-4">
+          <a href="/" class="text-xs text-sky-400 underline font-mono">Cliquez ici pour accéder à l'accueil</a>
+        </div>
+      </noscript>
+    </div>
+  </body>
+</html>
