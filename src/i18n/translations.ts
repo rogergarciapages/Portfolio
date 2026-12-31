@@ -49,33 +49,73 @@ export const translations = {
       subtitle: "Réalisations d'architectures logicielles, pipelines de données et modélisation algorithmique.",
       viewOnGithub: "Voir sur GitHub",
       liveDemo: "Démonstration",
+      closePreview: "Fermer l'aperçu",
       analyticsBannerTitle: "Architecture d'analyse souveraine et respectueuse de la vie privée",
       analyticsBannerText: "Self-hosted Analytics\u00A0: Ce site utilise une instance privée d'Umami Analytics (sans cookies, 100\u00A0% conforme RGPD/LPD).",
-      analyticsShowcase: {
-        badge: "Infrastructure Phare · Auto-hébergée",
-        compliancePill: "Zéro Cookie · 100\u00A0% RGPD / nLPD",
-        title: "Architecture d'analyse souveraine et respectueuse de la vie privée",
-        subtitle: "Un fork avancé d'Umami Analytics porté au niveau supérieur\u00A0: mesure d'audience sans cookies tiers, 100\u00A0% conforme RGPD et nLPD suisse, avec création de tableaux de bord personnalisés en marque blanche (white-label) pour les parties prenantes de l'entreprise.",
-        highlights: [
-          {
-            label: "Zéro Cookie Tiers",
-            detail: "Suivi 100\u00A0% conforme RGPD & nLPD suisse avec souveraineté totale des données — utilisé en production sur ce site."
-          },
-          {
-            label: "Dashboards Sur-Mesure & White-Label",
-            detail: "Vues analytiques personnalisées et portails en marque blanche dédiés aux directions et stakeholders."
-          },
-          {
-            label: "Télémétrie Produit Complète",
-            detail: "Temps réel, entonnoirs, parcours utilisateurs, rétention, heatmaps, attribution UTM, revenus et suivi d'erreurs."
-          }
-        ],
-        tags: ["Umami Fork", "Auto-hébergé", "White-Label BI", "PostgreSQL", "Docker", "Sans Cookies", "RGPD / nLPD"],
-        screenshotAlt: "Tableau de bord du fork privé Umami Analytics affichant le trafic en temps réel, les visiteurs, les pages vues et les sources pour Sunny16",
-        screenshotCaption: "Instance de production en direct — Fork privé Umami",
-        expandLabel: "Agrandir l'aperçu",
-        closeLabel: "Fermer l'aperçu"
-      },
+      featuredShowcases: [
+        {
+          id: "sunny16",
+          badge: "Application en Production · En ligne",
+          statusPill: "120+ Boîtiers & Optiques Analogiques",
+          title: "Sunny 16 Rule — Moteur Interactif d'Exposition & Compatibilité Photo",
+          subtitle: "Application interactive et dynamique conçue pour aider les photographes, étudiants en photographie et passionnés à maîtriser l'ouverture, la vitesse d'obturation, la profondeur de champ et la compensation d'exposition — couplée à un moteur de compatibilité couvrant plus de 120 boîtiers et optiques analogiques (1950–1990).",
+          liveUrl: "https://sunny16rule.com/",
+          repoUrl: "https://github.com/rogergarciapages/sunny16",
+          domainLabel: "sunny16rule.com",
+          highlights: [
+            {
+              label: "Table d'Exposition & 10 Scènes Lumineuses",
+              detail: "De la neige en plein soleil aux néons nocturnes, avec compensation EV (face, latéral, contre-jour) et réglages ouverture/vitesse en temps réel."
+            },
+            {
+              label: "Compatibilité Matériel & Latitude Film",
+              detail: "Croise plus de 120 boîtiers, optiques et pellicules (ex. Kodak Portra 400) avec règle anti-flou 1/f à main levée et contrôle de latitude."
+            },
+            {
+              label: "Pédagogique & Calcul Déterministe",
+              detail: "Permet aux étudiants et photographes de visualiser ouverture, vitesse et profondeur de champ instantanément et sans dépendance réseau."
+            }
+          ],
+          tags: ["TypeScript", "React Native", "Expo", "Relational Logic", "Algorithm Design", "Exposure Math"],
+          screenshot: "/images/sunny16-exposure-table.png",
+          width: 1026,
+          height: 919,
+          screenshotAlt: "Table d'exposition interactive Sunny 16 Rule affichant les scènes lumineuses, ouverture F/16, vitesse 1/500 et latitude de pellicule pour Nikon Nikkormat FTN et Kodak Portra 400",
+          screenshotCaption: "Application en production — Table d'exposition interactive",
+          expandLabel: "Agrandir l'aperçu"
+        },
+        {
+          id: "sovereign-analytics",
+          badge: "Infrastructure Phare · Auto-hébergée",
+          statusPill: "Zéro Cookie · 100\u00A0% RGPD / nLPD",
+          title: "Architecture d'analyse souveraine et respectueuse de la vie privée",
+          subtitle: "Un fork avancé d'Umami Analytics porté au niveau supérieur\u00A0: mesure d'audience sans cookies tiers, 100\u00A0% conforme RGPD et nLPD suisse, avec création de tableaux de bord personnalisés en marque blanche (white-label) pour les parties prenantes de l'entreprise.",
+          liveUrl: "",
+          repoUrl: "",
+          domainLabel: "umami.oncewerehumans.com",
+          highlights: [
+            {
+              label: "Zéro Cookie Tiers",
+              detail: "Suivi 100\u00A0% conforme RGPD & nLPD suisse avec souveraineté totale des données — utilisé en production sur ce site."
+            },
+            {
+              label: "Dashboards Sur-Mesure & White-Label",
+              detail: "Vues analytiques personnalisées et portails en marque blanche dédiés aux directions et stakeholders."
+            },
+            {
+              label: "Télémétrie Produit Complète",
+              detail: "Temps réel, entonnoirs, parcours utilisateurs, rétention, heatmaps, attribution UTM, revenus et suivi d'erreurs."
+            }
+          ],
+          tags: ["Umami Fork", "Auto-hébergé", "White-Label BI", "PostgreSQL", "Docker", "Sans Cookies", "RGPD / nLPD"],
+          screenshot: "/images/umami-analytics-dashboard.png",
+          width: 1171,
+          height: 992,
+          screenshotAlt: "Tableau de bord du fork privé Umami Analytics affichant le trafic en temps réel, les visiteurs, les pages vues et les sources pour Sunny16",
+          screenshotCaption: "Instance de production en direct — Fork privé Umami",
+          expandLabel: "Agrandir l'aperçu"
+        }
+      ],
       items: [
         {
           id: "email-scrapper",
@@ -96,16 +136,6 @@ export const translations = {
           description: "Exercice d'analyse de données étudiant la corrélation ou la causalité statistique entre les phases lunaires et les hausses ou baisses du Bitcoin sur 10 ans de données historiques de marché. L'application évalue les corrélations (indice de Pearson), la dispersion de la volatilité et compare des stratégies quantitatives via des tableaux de bord interactifs.",
           impact: "Analyse vectorielle de séries temporelles haute fréquence et modélisation prédictive.",
           category: "FinTech & Data Science"
-        },
-        {
-          id: "sunny16",
-          title: "Hardware-Aware Exposure & Compatibility Engine",
-          repoUrl: "https://github.com/rogergarciapages/sunny16",
-          liveUrl: "https://sunny16rule.com/",
-          tags: ["TypeScript", "React Native", "Expo", "Relational Logic", "Algorithm Design"],
-          description: "Application interactive et dynamique conçue pour aider les photographes, étudiants en photographie et passionnés à maîtriser des concepts clés comme l'ouverture, la vitesse d'obturation, la profondeur de champ et d'autres fonctionnalités avancées. Intègre un moteur de calcul d'exposition et de compatibilité couvrant plus de 120 boîtiers et optiques analogiques (1950–1990).",
-          impact: "Calcul instantané déterministe hors ligne sans dépendance réseau.",
-          category: "Algorithms & Mobile"
         }
       ]
     },
@@ -264,33 +294,73 @@ export const translations = {
       subtitle: "Software architecture implementations, production data pipelines, and quantitative algorithms.",
       viewOnGithub: "View on GitHub",
       liveDemo: "Live Demo",
+      closePreview: "Close preview",
       analyticsBannerTitle: "Sovereign, Privacy-First Analytics Architecture",
       analyticsBannerText: "Self-hosted Analytics: This site uses a private Umami Analytics instance (cookie-free, 100% GDPR/FADP compliant).",
-      analyticsShowcase: {
-        badge: "Featured Infrastructure · Self-Hosted",
-        compliancePill: "Zero Cookies · 100% GDPR / FADP",
-        title: "Sovereign, Privacy-First Analytics Architecture",
-        subtitle: "An extended fork of Umami Analytics taken to the next level — delivering enterprise-grade analytics with zero third-party cookies and full GDPR & Swiss FADP compliance, while adding custom white-label dashboards for company stakeholders.",
-        highlights: [
-          {
-            label: "Zero Third-Party Cookies",
-            detail: "100% GDPR & Swiss FADP (nLPD) compliant tracking with full data sovereignty — actively powering this portfolio."
-          },
-          {
-            label: "Custom & White-Label Dashboards",
-            detail: "Tailored executive reporting views and branded portals built for internal and external company stakeholders."
-          },
-          {
-            label: "Full-Suite Product Telemetry",
-            detail: "Realtime traffic, funnels, user journeys, retention, heatmaps, UTM attribution, revenue & error monitoring."
-          }
-        ],
-        tags: ["Umami Fork", "Self-Hosted", "White-Label BI", "PostgreSQL", "Docker", "Zero Cookies", "GDPR / FADP"],
-        screenshotAlt: "Private Umami Analytics fork dashboard showing real-time traffic, visitors, page views, and referral sources for Sunny16",
-        screenshotCaption: "Live production instance — Private Umami fork",
-        expandLabel: "View full dashboard",
-        closeLabel: "Close preview"
-      },
+      featuredShowcases: [
+        {
+          id: "sunny16",
+          badge: "Featured Production App · Live",
+          statusPill: "120+ Vintage Cameras & Lenses",
+          title: "Sunny 16 Rule — Interactive Photography Exposure & Vintage Gear Engine",
+          subtitle: "Dynamic interactive web app built to help photographers, photography students, and film enthusiasts master aperture, shutter speed, depth of field, and exposure compensation — paired with a hardware-aware compatibility engine covering 120+ vintage analog cameras and lenses (1950s–1990s).",
+          liveUrl: "https://sunny16rule.com/",
+          repoUrl: "https://github.com/rogergarciapages/sunny16",
+          domainLabel: "sunny16rule.com",
+          highlights: [
+            {
+              label: "Dynamic Exposure Table & 10 Lighting Scenes",
+              detail: "Covers bright snow/sand to night neon with Frontlit, Sidelit (+1 EV) & Backlit (+2 EV) compensation and live aperture/shutter recommendations."
+            },
+            {
+              label: "Hardware-Aware Gear & Film Latitude",
+              detail: "Cross-references 120+ vintage bodies, lenses, and film stocks (e.g. Kodak Portra 400) with 1/f handheld anti-shake priority and safe latitude checks."
+            },
+            {
+              label: "Educational & Deterministic Precision",
+              detail: "Helps students and photographers visualize aperture, shutter speed, and depth of field with instant calculations and zero network dependency."
+            }
+          ],
+          tags: ["TypeScript", "React Native", "Expo", "Relational Logic", "Algorithm Design", "Exposure Math"],
+          screenshot: "/images/sunny16-exposure-table.png",
+          width: 1026,
+          height: 919,
+          screenshotAlt: "Sunny 16 Rule interactive exposure table showing lighting scenes, aperture F/16, shutter 1/500, and film latitude checks for Nikon Nikkormat FTN and Kodak Portra 400",
+          screenshotCaption: "Live production app — Interactive Exposure Table",
+          expandLabel: "View full preview"
+        },
+        {
+          id: "sovereign-analytics",
+          badge: "Featured Infrastructure · Self-Hosted",
+          statusPill: "Zero Cookies · 100% GDPR / FADP",
+          title: "Sovereign, Privacy-First Analytics Architecture",
+          subtitle: "An extended fork of Umami Analytics taken to the next level — delivering enterprise-grade analytics with zero third-party cookies and full GDPR & Swiss FADP compliance, while adding custom white-label dashboards for company stakeholders.",
+          liveUrl: "",
+          repoUrl: "",
+          domainLabel: "umami.oncewerehumans.com",
+          highlights: [
+            {
+              label: "Zero Third-Party Cookies",
+              detail: "100% GDPR & Swiss FADP (nLPD) compliant tracking with full data sovereignty — actively powering this portfolio."
+            },
+            {
+              label: "Custom & White-Label Dashboards",
+              detail: "Tailored executive reporting views and branded portals built for internal and external company stakeholders."
+            },
+            {
+              label: "Full-Suite Product Telemetry",
+              detail: "Realtime traffic, funnels, user journeys, retention, heatmaps, UTM attribution, revenue & error monitoring."
+            }
+          ],
+          tags: ["Umami Fork", "Self-Hosted", "White-Label BI", "PostgreSQL", "Docker", "Zero Cookies", "GDPR / FADP"],
+          screenshot: "/images/umami-analytics-dashboard.png",
+          width: 1171,
+          height: 992,
+          screenshotAlt: "Private Umami Analytics fork dashboard showing real-time traffic, visitors, page views, and referral sources for Sunny16",
+          screenshotCaption: "Live production instance — Private Umami fork",
+          expandLabel: "View full dashboard"
+        }
+      ],
       items: [
         {
           id: "email-scrapper",
@@ -311,16 +381,6 @@ export const translations = {
           description: "Data analysis exercise testing whether any statistical correlation or causality exists between lunar phases and Bitcoin price rallies or drawdowns across 10 years of historical market data. Evaluates Pearson correlations, volatility dispersion, and benchmarks quantitative strategies through interactive dashboards.",
           impact: "Vectorized high-frequency time-series analysis and quantitative modeling.",
           category: "FinTech & Data Science"
-        },
-        {
-          id: "sunny16",
-          title: "Hardware-Aware Exposure & Compatibility Engine",
-          repoUrl: "https://github.com/rogergarciapages/sunny16",
-          liveUrl: "https://sunny16rule.com/",
-          tags: ["TypeScript", "React Native", "Expo", "Relational Logic", "Algorithm Design"],
-          description: "Dynamic interactive app built to help photographers, photography students, and enthusiasts understand core concepts such as aperture, shutter speed, depth of field, and advanced exposure tools. Combines real-time exposure calculations with a relational compatibility engine covering 120+ vintage analog cameras and lenses (1950s–1990s).",
-          impact: "Instant deterministic calculation with zero network dependency.",
-          category: "Algorithms & Mobile"
         }
       ]
     },

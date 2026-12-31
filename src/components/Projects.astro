@@ -1,5 +1,6 @@
 ---
 import { translations, type Locale } from '../i18n/translations';
+import FeaturedProjectCard from './FeaturedProjectCard.astro';
 
 interface Props {
   locale: Locale;
@@ -7,6 +8,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = translations[locale];
+const [sunny16Showcase, analyticsShowcase] = t.projects.featuredShowcases;
 ---
 
 <section id="projects" class="py-16 md:py-24 border-b border-swiss-border dark:border-slate-800 bg-swiss-bg dark:bg-[#0B0F19] transition-colors duration-200">
@@ -25,8 +27,11 @@ const t = translations[locale];
       </p>
     </div>
 
-    <!-- 3-Card Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- 1. Top Full-Width Featured Showcase: Sunny 16 Rule -->
+    <FeaturedProjectCard showcase={sunny16Showcase} viewOnGithubLabel={t.projects.viewOnGithub} />
+
+    <!-- 2. Middle 2-Card Grid (50% / 50%) -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
       {t.projects.items.map((project) => (
         <article class="bg-swiss-surface dark:bg-slate-900 rounded-xl border border-swiss-border dark:border-slate-800 card-hover flex flex-col justify-between p-6 sm:p-7 shadow-swiss-card">
           <div>
@@ -115,137 +120,25 @@ const t = translations[locale];
       ))}
     </div>
 
-    <!-- Featured Flagship Showcase: Sovereign Privacy-First Analytics Architecture -->
-    <article class="mt-10 relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-blue-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/30 border-2 border-swiss-blue/30 dark:border-sky-500/30 shadow-swiss-hover p-6 sm:p-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
-        <!-- Left Column: Narrative, Capabilities & Stack -->
-        <div class="lg:col-span-6 flex flex-col justify-between">
-          <div>
-            <!-- Top Badges -->
-            <div class="flex flex-wrap items-center gap-2 mb-4">
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-swiss-blue text-white shadow-swiss-sm">
-                {t.projects.analyticsShowcase.badge}
-              </span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                {t.projects.analyticsShowcase.compliancePill}
-              </span>
-            </div>
-
-            <!-- Title & Description -->
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-swiss-primary dark:text-white tracking-tight mb-3">
-              {t.projects.analyticsShowcase.title}
-            </h3>
-            <p class="text-sm sm:text-base text-swiss-secondary dark:text-slate-300 leading-relaxed mb-6">
-              {t.projects.analyticsShowcase.subtitle}
-            </p>
-
-            <!-- Key Capabilities -->
-            <ul class="space-y-3 mb-6">
-              {t.projects.analyticsShowcase.highlights.map((item) => (
-                <li class="flex items-start gap-3 p-3 rounded-lg bg-white/80 dark:bg-slate-800/70 border border-swiss-border/80 dark:border-slate-700/80">
-                  <span class="mt-0.5 w-5 h-5 rounded-md bg-blue-50 dark:bg-sky-950/80 border border-blue-200 dark:border-sky-800 flex items-center justify-center text-swiss-blue dark:text-sky-400 flex-shrink-0">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </span>
-                  <div class="text-xs leading-relaxed">
-                    <span class="font-mono font-bold text-swiss-primary dark:text-white">{item.label}</span>
-                    <span class="text-swiss-secondary dark:text-slate-300"> — {item.detail}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <!-- Tech Stack Tags -->
-          <div class="flex flex-wrap gap-1.5 pt-4 border-t border-swiss-border/80 dark:border-slate-800">
-            {t.projects.analyticsShowcase.tags.map((tag) => (
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-mono bg-neutral-100 dark:bg-slate-800 text-swiss-secondary dark:text-slate-300 border border-swiss-border/60 dark:border-slate-700">
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <!-- Right Column: Framed Dashboard Screenshot with Lightbox Trigger -->
-        <div class="lg:col-span-6">
-          <figure class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl">
-            <!-- Browser Window Chrome -->
-            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
-              </div>
-              <div class="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                <span>umami.oncewerehumans.com</span>
-              </div>
-              <button
-                type="button"
-                id="open-analytics-lightbox-btn"
-                class="inline-flex items-center gap-1 text-[11px] font-mono text-sky-400 hover:text-sky-300 transition-colors focus:outline-none focus:ring-2 focus:ring-sky-400 rounded px-1.5 py-0.5"
-                aria-label={t.projects.analyticsShowcase.expandLabel}
-              >
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-                </svg>
-                <span class="hidden sm:inline">{t.projects.analyticsShowcase.expandLabel}</span>
-              </button>
-            </div>
-
-            <!-- Interactive Screenshot Button -->
-            <button
-              type="button"
-              id="open-analytics-lightbox-img"
-              class="block w-full text-left relative group cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
-              aria-label={t.projects.analyticsShowcase.expandLabel}
-            >
-              <img
-                src="/images/umami-analytics-dashboard.png"
-                alt={t.projects.analyticsShowcase.screenshotAlt}
-                width="1171"
-                height="992"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.015]"
-              />
-              <span class="pointer-events-none absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/20 transition-colors flex items-end justify-end p-3">
-                <span class="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700 text-[11px] font-mono text-white shadow-lg">
-                  <svg class="w-3.5 h-3.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
-                  </svg>
-                  {t.projects.analyticsShowcase.expandLabel}
-                </span>
-              </span>
-            </button>
-
-            <figcaption class="px-4 py-2.5 bg-slate-900/95 border-t border-slate-800 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
-              <span>{t.projects.analyticsShowcase.screenshotCaption}</span>
-              <span class="text-emerald-400">Live</span>
-            </figcaption>
-          </figure>
-        </div>
-
-      </div>
-    </article>
+    <!-- 3. Bottom Full-Width Featured Showcase: Sovereign Privacy-First Analytics Architecture -->
+    <div class="mt-8">
+      <FeaturedProjectCard showcase={analyticsShowcase} viewOnGithubLabel={t.projects.viewOnGithub} />
+    </div>
 
   </div>
 
-  <!-- Native Modal Lightbox Dialog for Analytics Dashboard Screenshot -->
+  <!-- Shared Native Modal Lightbox Dialog for Featured Project Screenshots -->
   <dialog
-    id="analytics-lightbox"
+    id="project-lightbox"
     {...({ closedby: 'any' } as any)}
-    aria-labelledby="analytics-lightbox-title"
+    aria-labelledby="project-lightbox-title"
     class="m-auto w-[94vw] max-w-6xl max-h-[92vh] p-0 bg-slate-950 text-white rounded-2xl border border-slate-700 shadow-2xl overflow-hidden"
   >
     <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900 border-b border-slate-800">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0"></span>
-        <h1 id="analytics-lightbox-title" class="text-xs sm:text-sm font-mono font-semibold text-white truncate">
-          {t.projects.analyticsShowcase.title}
+        <h1 id="project-lightbox-title" class="text-xs sm:text-sm font-mono font-semibold text-white truncate">
+          {sunny16Showcase.title}
         </h1>
       </div>
       <form method="dialog">
@@ -253,9 +146,9 @@ const t = translations[locale];
           type="submit"
           autofocus
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-sky-400"
-          aria-label={t.projects.analyticsShowcase.closeLabel}
+          aria-label={t.projects.closePreview}
         >
-          <span>{t.projects.analyticsShowcase.closeLabel}</span>
+          <span>{t.projects.closePreview}</span>
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -264,10 +157,11 @@ const t = translations[locale];
     </div>
     <div class="p-3 sm:p-4 overflow-auto max-h-[calc(92vh-3.5rem)] flex justify-center bg-slate-950">
       <img
-        src="/images/umami-analytics-dashboard.png"
-        alt={t.projects.analyticsShowcase.screenshotAlt}
-        width="1171"
-        height="992"
+        id="project-lightbox-img"
+        src={sunny16Showcase.screenshot}
+        alt={sunny16Showcase.screenshotAlt}
+        width={sunny16Showcase.width}
+        height={sunny16Showcase.height}
         loading="lazy"
         fetchpriority="low"
         decoding="async"
@@ -278,18 +172,32 @@ const t = translations[locale];
 </section>
 
 <script>
-  const lightbox = document.getElementById('analytics-lightbox') as HTMLDialogElement | null;
-  const openLightboxBtn = document.getElementById('open-analytics-lightbox-btn');
-  const openLightboxImg = document.getElementById('open-analytics-lightbox-img');
+  const lightbox = document.getElementById('project-lightbox') as HTMLDialogElement | null;
+  const lightboxTitle = document.getElementById('project-lightbox-title');
+  const lightboxImg = document.getElementById('project-lightbox-img') as HTMLImageElement | null;
 
-  const openLightbox = () => {
-    if (lightbox && !lightbox.open) {
-      lightbox.showModal();
-    }
-  };
+  document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (!lightbox) return;
+      const src = trigger.dataset.lightboxSrc;
+      const title = trigger.dataset.lightboxTitle;
+      const alt = trigger.dataset.lightboxAlt;
+      const width = trigger.dataset.lightboxWidth;
+      const height = trigger.dataset.lightboxHeight;
 
-  openLightboxBtn?.addEventListener('click', openLightbox);
-  openLightboxImg?.addEventListener('click', openLightbox);
+      if (lightboxTitle && title) lightboxTitle.textContent = title;
+      if (lightboxImg && src) {
+        lightboxImg.src = src;
+        if (alt) lightboxImg.alt = alt;
+        if (width) lightboxImg.width = Number(width);
+        if (height) lightboxImg.height = Number(height);
+      }
+
+      if (!lightbox.open) {
+        lightbox.showModal();
+      }
+    });
+  });
 
   // Fallback for browsers without native dialog closedby="any" support
   if (lightbox && !('closedBy' in HTMLDialogElement.prototype)) {

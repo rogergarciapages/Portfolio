@@ -1,0 +1,213 @@
+---
+interface ShowcaseHighlight {
+  label: string;
+  detail: string;
+}
+
+interface FeaturedShowcase {
+  id: string;
+  badge: string;
+  statusPill: string;
+  title: string;
+  subtitle: string;
+  liveUrl: string;
+  repoUrl: string;
+  domainLabel: string;
+  highlights: ShowcaseHighlight[];
+  tags: string[];
+  screenshot: string;
+  width: number;
+  height: number;
+  screenshotAlt: string;
+  screenshotCaption: string;
+  expandLabel: string;
+}
+
+interface Props {
+  showcase: FeaturedShowcase;
+  viewOnGithubLabel: string;
+}
+
+const { showcase, viewOnGithubLabel } = Astro.props;
+---
+
+<article class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-blue-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/30 border-2 border-swiss-blue/30 dark:border-sky-500/30 shadow-swiss-hover p-6 sm:p-8">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    
+    <!-- Left Column: Narrative, Capabilities, Actions & Stack -->
+    <div class="lg:col-span-6 flex flex-col justify-between">
+      <div>
+        <!-- Top Badges -->
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-swiss-blue text-white shadow-swiss-sm">
+            {showcase.badge}
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            {showcase.statusPill}
+          </span>
+        </div>
+
+        <!-- Title & Description -->
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-swiss-primary dark:text-white tracking-tight mb-3">
+          {showcase.liveUrl ? (
+            <a
+              href={showcase.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-swiss-blue dark:hover:text-sky-400 transition-colors"
+            >
+              {showcase.title}
+            </a>
+          ) : (
+            showcase.title
+          )}
+        </h3>
+        <p class="text-sm sm:text-base text-swiss-secondary dark:text-slate-300 leading-relaxed mb-6">
+          {showcase.subtitle}
+        </p>
+
+        <!-- Key Capabilities -->
+        <ul class="space-y-3 mb-6">
+          {showcase.highlights.map((item) => (
+            <li class="flex items-start gap-3 p-3 rounded-lg bg-white/80 dark:bg-slate-800/70 border border-swiss-border/80 dark:border-slate-700/80">
+              <span class="mt-0.5 w-5 h-5 rounded-md bg-blue-50 dark:bg-sky-950/80 border border-blue-200 dark:border-sky-800 flex items-center justify-center text-swiss-blue dark:text-sky-400 flex-shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <div class="text-xs leading-relaxed">
+                <span class="font-mono font-bold text-swiss-primary dark:text-white">{item.label}</span>
+                <span class="text-swiss-secondary dark:text-slate-300"> — {item.detail}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {(showcase.liveUrl || showcase.repoUrl) && (
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          {showcase.liveUrl && (
+            <a
+              href={showcase.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center px-4 py-2 text-xs font-mono font-semibold rounded-lg text-white bg-swiss-blue hover:bg-swiss-blue-hover shadow-swiss-sm transition-colors group"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 mr-2"></span>
+              <span>{showcase.domainLabel}</span>
+              <svg class="w-3.5 h-3.5 ml-1.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          )}
+          {showcase.repoUrl && (
+            <a
+              href={showcase.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center px-4 py-2 text-xs font-mono font-medium rounded-lg text-swiss-primary dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-neutral-50 dark:hover:bg-slate-700 border border-swiss-border dark:border-slate-700 transition-colors group"
+            >
+              <span>{viewOnGithubLabel}</span>
+              <svg class="w-3.5 h-3.5 ml-1.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          )}
+        </div>
+      )}
+
+      <!-- Tech Stack Tags -->
+      <div class="flex flex-wrap gap-1.5 pt-4 border-t border-swiss-border/80 dark:border-slate-800">
+        {showcase.tags.map((tag) => (
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-mono bg-neutral-100 dark:bg-slate-800 text-swiss-secondary dark:text-slate-300 border border-swiss-border/60 dark:border-slate-700">
+            {tag}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Right Column: Framed Screenshot with Lightbox Trigger -->
+    <div class="lg:col-span-6">
+      <figure class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl">
+        <!-- Browser Window Chrome -->
+        <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+          </div>
+          {showcase.liveUrl ? (
+            <a
+              href={showcase.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-1.5 font-mono text-[11px] text-slate-300 hover:text-sky-400 transition-colors"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>{showcase.domainLabel}</span>
+            </a>
+          ) : (
+            <div class="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>{showcase.domainLabel}</span>
+            </div>
+          )}
+          <button
+            type="button"
+            data-lightbox-trigger
+            data-lightbox-src={showcase.screenshot}
+            data-lightbox-title={showcase.title}
+            data-lightbox-alt={showcase.screenshotAlt}
+            data-lightbox-width={showcase.width}
+            data-lightbox-height={showcase.height}
+            class="inline-flex items-center gap-1 text-[11px] font-mono text-sky-400 hover:text-sky-300 transition-colors focus:outline-none focus:ring-2 focus:ring-sky-400 rounded px-1.5 py-0.5"
+            aria-label={`${showcase.expandLabel} - ${showcase.title}`}
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+            <span class="hidden sm:inline">{showcase.expandLabel}</span>
+          </button>
+        </div>
+
+        <!-- Interactive Screenshot Button -->
+        <button
+          type="button"
+          data-lightbox-trigger
+          data-lightbox-src={showcase.screenshot}
+          data-lightbox-title={showcase.title}
+          data-lightbox-alt={showcase.screenshotAlt}
+          data-lightbox-width={showcase.width}
+          data-lightbox-height={showcase.height}
+          class="block w-full text-left relative group cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+          aria-label={`${showcase.expandLabel} - ${showcase.title}`}
+        >
+          <img
+            src={showcase.screenshot}
+            alt={showcase.screenshotAlt}
+            width={showcase.width}
+            height={showcase.height}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.015]"
+          />
+          <span class="pointer-events-none absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/20 transition-colors flex items-end justify-end p-3">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700 text-[11px] font-mono text-white shadow-lg">
+              <svg class="w-3.5 h-3.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+              </svg>
+              {showcase.expandLabel}
+            </span>
+          </span>
+        </button>
+
+        <figcaption class="px-4 py-2.5 bg-slate-900/95 border-t border-slate-800 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+          <span>{showcase.screenshotCaption}</span>
+          <span class="text-emerald-400">Live</span>
+        </figcaption>
+      </figure>
+    </div>
+
+  </div>
+</article>
