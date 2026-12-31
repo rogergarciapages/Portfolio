@@ -4,7 +4,7 @@ export const translations = {
   fr: {
     meta: {
       title: "Roger Garcia Pagès | Ingénieur Systèmes & Automatisation · Senior Data Analyst · Suisse Romande",
-      description: "Portfolio professionnel de Roger Garcia Pagès. Spécialiste hybride en ingénierie de données, automatisation de processus (Python, SQL, APIs) et stratégie commerciale. Installation en Suisse Romande : Mai 2027.",
+      description: "Portfolio professionnel de Roger Garcia Pagès. Spécialiste hybride en ingénierie de données, automatisation de processus (Python, SQL, APIs) et stratégie commerciale. Installation en Suisse Romande : Février 2027.",
       keywords: "Roger Garcia Pagès, Ingénieur Systèmes, Automatisation, Data Analyst, Revenue Management, Genève, Vaud, Suisse Romande, Python, SQL, Power BI, Jira, FIFA",
       ogTitle: "Roger Garcia Pagès — Ingénieur Systèmes & Automatisation",
       ogDescription: "15+ ans d'expérience alliant ingénierie de données, automatisation et stratégie commerciale. Libre circulation UE/EFTA.",
@@ -26,8 +26,8 @@ export const translations = {
       name: "Roger Garcia Pagès",
       headline: "Ingénieur Systèmes & Automatisation | Senior Data Analyst | Revenue Manager",
       bio: "Spécialiste hybride avec plus de 15 ans d'expérience alliant ingénierie de données, automatisation de processus (Python, SQL, APIs) et stratégie commerciale (Revenue Management). Passionné par la résolution de problèmes complexes et la création de solutions numériques efficaces.",
-      logisticsBadge: "Nationalité Espagnole (Libre circulation UE/EFTA) · Installation en Suisse Romande\u00A0: Mai 2027",
-      statusIndicator: "Disponible dès Mai 2027 · Genève / Vaud",
+      logisticsBadge: "Nationalité Espagnole (Libre circulation UE/EFTA) · Installation en Suisse Romande\u00A0: Février 2027",
+      statusIndicator: "Disponible dès Février 2027 · Genève / Vaud",
       ctaCV: "Télécharger CV Unifié (PDF)",
       ctaContact: "Me contacter",
       emailAria: "Envoyer un e-mail à Roger Garcia Pagès",
@@ -51,11 +51,37 @@ export const translations = {
       liveDemo: "Démonstration",
       analyticsBannerTitle: "Architecture d'analyse souveraine et respectueuse de la vie privée",
       analyticsBannerText: "Self-hosted Analytics\u00A0: Ce site utilise une instance privée d'Umami Analytics (sans cookies, 100\u00A0% conforme RGPD/LPD).",
+      analyticsShowcase: {
+        badge: "Infrastructure Phare · Auto-hébergée",
+        compliancePill: "Zéro Cookie · 100\u00A0% RGPD / nLPD",
+        title: "Architecture d'analyse souveraine et respectueuse de la vie privée",
+        subtitle: "Un fork avancé d'Umami Analytics porté au niveau supérieur\u00A0: mesure d'audience sans cookies tiers, 100\u00A0% conforme RGPD et nLPD suisse, avec création de tableaux de bord personnalisés en marque blanche (white-label) pour les parties prenantes de l'entreprise.",
+        highlights: [
+          {
+            label: "Zéro Cookie Tiers",
+            detail: "Suivi 100\u00A0% conforme RGPD & nLPD suisse avec souveraineté totale des données — utilisé en production sur ce site."
+          },
+          {
+            label: "Dashboards Sur-Mesure & White-Label",
+            detail: "Vues analytiques personnalisées et portails en marque blanche dédiés aux directions et stakeholders."
+          },
+          {
+            label: "Télémétrie Produit Complète",
+            detail: "Temps réel, entonnoirs, parcours utilisateurs, rétention, heatmaps, attribution UTM, revenus et suivi d'erreurs."
+          }
+        ],
+        tags: ["Umami Fork", "Auto-hébergé", "White-Label BI", "PostgreSQL", "Docker", "Sans Cookies", "RGPD / nLPD"],
+        screenshotAlt: "Tableau de bord du fork privé Umami Analytics affichant le trafic en temps réel, les visiteurs, les pages vues et les sources pour Sunny16",
+        screenshotCaption: "Instance de production en direct — Fork privé Umami",
+        expandLabel: "Agrandir l'aperçu",
+        closeLabel: "Fermer l'aperçu"
+      },
       items: [
         {
           id: "email-scrapper",
           title: "Automated Email & AI Classification Pipeline",
           repoUrl: "https://github.com/rogergarciapages/EmailScrapper",
+          liveUrl: "",
           tags: ["Python", "Playwright", "AWS S3", "Supabase", "Gemini API", "Docker"],
           description: "Pipeline d'automatisation de bout en bout conçu pour extraire, traiter et archiver des flux d'emails complexes. Le système récupère les messages via IMAP, génère des rendus visuels automatisés (Playwright), stocke les actifs sur AWS S3 et utilise l'API Gemini pour résumer et classifier intelligemment les données dans Supabase.",
           impact: "Traitement continu sans intervention humaine et classification sémantique en temps réel.",
@@ -63,10 +89,11 @@ export const translations = {
         },
         {
           id: "moon-bitcoin",
-          title: "Quantitative Backtesting & Statistical Analytics Engine",
+          title: "Moon Bitcoin — Quantitative Backtesting & Statistical Analytics Engine",
           repoUrl: "https://github.com/rogergarciapages/MoonBitcoin",
+          liveUrl: "https://moonbitcoin.oncewerehumans.com/",
           tags: ["Next.js", "TypeScript", "Prisma", "SQL", "Recharts", "Statistical Modeling"],
-          description: "Moteur d'analyse exploratoire et de backtesting sur 10 ans de données historiques de marché. L'application évalue les corrélations statistiques (indice de Pearson), la dispersion de la volatilité et compare des stratégies quantitatives face au marché via des tableaux de bord interactifs.",
+          description: "Exercice d'analyse de données étudiant la corrélation ou la causalité statistique entre les phases lunaires et les hausses ou baisses du Bitcoin sur 10 ans de données historiques de marché. L'application évalue les corrélations (indice de Pearson), la dispersion de la volatilité et compare des stratégies quantitatives via des tableaux de bord interactifs.",
           impact: "Analyse vectorielle de séries temporelles haute fréquence et modélisation prédictive.",
           category: "FinTech & Data Science"
         },
@@ -74,8 +101,9 @@ export const translations = {
           id: "sunny16",
           title: "Hardware-Aware Exposure & Compatibility Engine",
           repoUrl: "https://github.com/rogergarciapages/sunny16",
+          liveUrl: "https://sunny16rule.com/",
           tags: ["TypeScript", "React Native", "Expo", "Relational Logic", "Algorithm Design"],
-          description: "Application de calcul mathématique et moteur de règles relationnelles couvrant plus de 120 boîtiers et optiques analogiques (1950–1990). Le système croise des matrices de compatibilité mécanique complexes avec des algorithmes de calcul d'exposition en temps réel.",
+          description: "Application interactive et dynamique conçue pour aider les photographes, étudiants en photographie et passionnés à maîtriser des concepts clés comme l'ouverture, la vitesse d'obturation, la profondeur de champ et d'autres fonctionnalités avancées. Intègre un moteur de calcul d'exposition et de compatibilité couvrant plus de 120 boîtiers et optiques analogiques (1950–1990).",
           impact: "Calcul instantané déterministe hors ligne sans dépendance réseau.",
           category: "Algorithms & Mobile"
         }
@@ -129,15 +157,12 @@ export const translations = {
       ]
     },
     cvCenter: {
-      sectionBadge: "Dossiers de Candidature",
-      title: "Centrale de téléchargement des CVs",
-      subtitle: "Version unifiée polyvalente (Thèmes Clair & Sombre) et déclinaisons ciblées adaptées aux exigences des recruteurs et ATS suisses.",
-      downloadButton: "Télécharger le PDF",
-      previewButton: "Consulter en ligne",
+      title: "Téléchargement du CV",
+      subtitle: "CV (Éditions Claire & Sombre)",
       unifiedCard: {
-        badge: "Recommandé · Polyvalent",
-        title: "CV Unifié — Systèmes, Data Analytics & Revenue Operations",
-        subtitle: "Synthèse complète à 360° conçue pour couvrir l'intégralité du périmètre technique et commercial des 3 profils.",
+        badge: "CV PDF disponible",
+        storageTag: "Téléchargement depuis Roger AWS-cave",
+        title: "Polyvalent · Systèmes, Data Analytics & Revenue Operations",
         focusLabel: "Périmètre complet unifié\u00A0:",
         focus: "Ingénierie & Automatisation Python/Jira/APIs · Architecture SQL/ETL & Power BI · IA/NLP & Datasets · Revenue Management & E-commerce.",
         summary: "Document de référence en 2 pages, fidèle à la charte typographique suisse d'origine, disponible en versions Thème Clair et Thème Sombre.",
@@ -145,42 +170,31 @@ export const translations = {
         downloadDark: "PDF Thème Sombre",
         preview: "Aperçu interactif",
         lightFile: "/cv/ROGER_GARCIA_PAGES_Unified_Resume_Light.pdf",
-        darkFile: "/cv/ROGER_GARCIA_PAGES_Unified_Resume_Dark.pdf"
-      },
-      cards: [
-        {
-          id: "tech-automation",
-          tag: "Tech & Ops",
-          title: "CV — Systèmes, Data & Automatisation",
-          file: "/cv/ROGER_GARCIA_PAGES_v1_Tech_Automation.pdf",
-          focusLabel: "Compétences clés\u00A0:",
-          focus: "Python, Jira / ServiceNow, APIs REST, Support L3, Cloud AWS/Supabase, Automatisation des flux.",
-          summary: "Idéal pour les postes d'Ingénieur Automatisation, Systems Engineer, Support L3 technique ou Data Engineer orienté fiabilité opérationnelle."
-        },
-        {
-          id: "data-analytics",
-          tag: "Business Intelligence",
-          title: "CV — Senior Data Analyst & BI",
-          file: "/cv/ROGER_GARCIA_PAGES_v3_Data_Analytics.pdf",
-          focusLabel: "Compétences clés\u00A0:",
-          focus: "SQL avancé, Power BI, ETL, Qualité des données, KPI opérationnels, Datasets IA.",
-          summary: "Conçu pour les équipes Data & Analytics recherchant un analyste senior autonome capable de transformer des données complexes en valeur décisionnelle."
-        },
-        {
-          id: "revenue-business",
-          tag: "Stratégie Commerciale",
-          title: "CV — Revenue Management & E-commerce",
-          file: "/cv/ROGER_GARCIA_PAGES_v2_Revenue_Business.pdf",
-          focusLabel: "Compétences clés\u00A0:",
-          focus: "Yield Management, Pricing dynamique, SiteMinder, OTAs, Forecasting financier, Analytics commercial.",
-          summary: "Parfait pour les directions commerciales, groupes hôteliers et plateformes d'e-commerce recherchant une vision éprouvée du pilotage de la rentabilité."
-        }
-      ]
+        darkFile: "/cv/ROGER_GARCIA_PAGES_Unified_Resume_Dark.pdf",
+        pillars: [
+          {
+            title: "1. Ingénierie & Ops",
+            skills: "Python, Groovy, APIs REST, Jira/ServiceNow, Support L3, Cloud AWS/S3."
+          },
+          {
+            title: "2. Data Analytics & BI",
+            skills: "SQL avancé, ETL, Power BI (DAX), Pandas, modélisation financière, KPIs."
+          },
+          {
+            title: "3. IA, NLP & Qualité",
+            skills: "Datasets IA, Search Intent, analyse d'incidents, conformité, RCA."
+          },
+          {
+            title: "4. Revenue & E-com",
+            skills: "Dynamic Pricing, Yield Management, SiteMinder, OTAs, Forecasting."
+          }
+        ]
+      }
     },
     footer: {
       rights: "Tous droits réservés.",
       swissRomande: "Suisse Romande (Genève · Lausanne · Vaud)",
-      legalStatus: "Ressortissant UE/EFTA · Mobilité Suisse Romande Mai 2027",
+      legalStatus: "Ressortissant UE/EFTA · Mobilité Suisse Romande Février 2027",
       builtWith: "Conçu avec Astro, TypeScript & Tailwind CSS dans le respect des standards typographiques suisses.",
       privacyTitle: "Protection des Données & Conformité Légale (Suisse nLPD & UE RGPD)",
       privacyNote: "Ce site respecte scrupuleusement la loi fédérale suisse sur la protection des données (nLPD) et le RGPD européen. Aucun cookie tiers ni traceur publicitaire n'est utilisé. Les données d'accès sont stockées localement en mémoire de session (sessionStorage) sur votre terminal et peuvent être révoquées à tout moment.",
@@ -205,7 +219,7 @@ export const translations = {
   en: {
     meta: {
       title: "Roger Garcia Pagès | Systems & Automation Engineer · Senior Data Analyst · Western Switzerland",
-      description: "Professional portfolio of Roger Garcia Pagès. Hybrid specialist in data engineering, process automation (Python, SQL, APIs), and commercial strategy. Relocating to French-Speaking Switzerland: May 2027.",
+      description: "Professional portfolio of Roger Garcia Pagès. Hybrid specialist in data engineering, process automation (Python, SQL, APIs), and commercial strategy. Relocating to French-Speaking Switzerland: February 2027.",
       keywords: "Roger Garcia Pagès, Systems Engineer, Automation, Data Analyst, Revenue Management, Geneva, Lausanne, Vaud, Switzerland, Python, SQL, Power BI, Jira, FIFA",
       ogTitle: "Roger Garcia Pagès — Systems & Automation Engineer",
       ogDescription: "15+ years of experience combining data engineering, automation, and commercial strategy. EU/EFTA Free Movement.",
@@ -227,8 +241,8 @@ export const translations = {
       name: "Roger Garcia Pagès",
       headline: "Systems & Automation Engineer | Senior Data Analyst | Revenue Manager",
       bio: "Hybrid specialist with 15+ years of experience combining data engineering, process automation (Python, SQL, APIs), and commercial strategy (Revenue Management). Passionate about solving complex problems and turning ideas into scalable digital solutions.",
-      logisticsBadge: "Spanish Nationality (EU/EFTA Free Movement) · Relocating to French-Speaking Switzerland: May 2027",
-      statusIndicator: "Available from May 2027 · Geneva / Vaud",
+      logisticsBadge: "Spanish Nationality (EU/EFTA Free Movement) · Relocating to French-Speaking Switzerland: February 2027",
+      statusIndicator: "Available from February 2027 · Geneva / Vaud",
       ctaCV: "Download Unified CV (PDF)",
       ctaContact: "Get in touch",
       emailAria: "Send an email to Roger Garcia Pagès",
@@ -252,11 +266,37 @@ export const translations = {
       liveDemo: "Live Demo",
       analyticsBannerTitle: "Sovereign, Privacy-First Analytics Architecture",
       analyticsBannerText: "Self-hosted Analytics: This site uses a private Umami Analytics instance (cookie-free, 100% GDPR/FADP compliant).",
+      analyticsShowcase: {
+        badge: "Featured Infrastructure · Self-Hosted",
+        compliancePill: "Zero Cookies · 100% GDPR / FADP",
+        title: "Sovereign, Privacy-First Analytics Architecture",
+        subtitle: "An extended fork of Umami Analytics taken to the next level — delivering enterprise-grade analytics with zero third-party cookies and full GDPR & Swiss FADP compliance, while adding custom white-label dashboards for company stakeholders.",
+        highlights: [
+          {
+            label: "Zero Third-Party Cookies",
+            detail: "100% GDPR & Swiss FADP (nLPD) compliant tracking with full data sovereignty — actively powering this portfolio."
+          },
+          {
+            label: "Custom & White-Label Dashboards",
+            detail: "Tailored executive reporting views and branded portals built for internal and external company stakeholders."
+          },
+          {
+            label: "Full-Suite Product Telemetry",
+            detail: "Realtime traffic, funnels, user journeys, retention, heatmaps, UTM attribution, revenue & error monitoring."
+          }
+        ],
+        tags: ["Umami Fork", "Self-Hosted", "White-Label BI", "PostgreSQL", "Docker", "Zero Cookies", "GDPR / FADP"],
+        screenshotAlt: "Private Umami Analytics fork dashboard showing real-time traffic, visitors, page views, and referral sources for Sunny16",
+        screenshotCaption: "Live production instance — Private Umami fork",
+        expandLabel: "View full dashboard",
+        closeLabel: "Close preview"
+      },
       items: [
         {
           id: "email-scrapper",
           title: "Automated Email & AI Classification Pipeline",
           repoUrl: "https://github.com/rogergarciapages/EmailScrapper",
+          liveUrl: "",
           tags: ["Python", "Playwright", "AWS S3", "Supabase", "Gemini API", "Docker"],
           description: "End-to-end automation pipeline built to extract, process, and archive complex email workflows. Fetches messages via IMAP, generates automated headless screenshots (Playwright), stores assets in AWS S3, and leverages the Gemini API to summarize and classify structured data into Supabase.",
           impact: "Unattended continuous processing and real-time semantic categorization.",
@@ -264,10 +304,11 @@ export const translations = {
         },
         {
           id: "moon-bitcoin",
-          title: "Quantitative Backtesting & Statistical Analytics Engine",
+          title: "Moon Bitcoin — Quantitative Backtesting & Statistical Analytics Engine",
           repoUrl: "https://github.com/rogergarciapages/MoonBitcoin",
+          liveUrl: "https://moonbitcoin.oncewerehumans.com/",
           tags: ["Next.js", "TypeScript", "Prisma", "SQL", "Recharts", "Statistical Modeling"],
-          description: "Exploratory data analysis and backtesting engine covering 10 years of historical market data. Evaluates statistical correlations (Pearson indexing), volatility dispersion, and benchmarks quantitative strategies against the market through interactive dashboards.",
+          description: "Data analysis exercise testing whether any statistical correlation or causality exists between lunar phases and Bitcoin price rallies or drawdowns across 10 years of historical market data. Evaluates Pearson correlations, volatility dispersion, and benchmarks quantitative strategies through interactive dashboards.",
           impact: "Vectorized high-frequency time-series analysis and quantitative modeling.",
           category: "FinTech & Data Science"
         },
@@ -275,8 +316,9 @@ export const translations = {
           id: "sunny16",
           title: "Hardware-Aware Exposure & Compatibility Engine",
           repoUrl: "https://github.com/rogergarciapages/sunny16",
+          liveUrl: "https://sunny16rule.com/",
           tags: ["TypeScript", "React Native", "Expo", "Relational Logic", "Algorithm Design"],
-          description: "Mathematical calculation engine and relational compatibility system covering 120+ vintage analog cameras and lenses (1950s–1990s). Cross-references mechanical mount constraints with real-time exposure algorithms.",
+          description: "Dynamic interactive app built to help photographers, photography students, and enthusiasts understand core concepts such as aperture, shutter speed, depth of field, and advanced exposure tools. Combines real-time exposure calculations with a relational compatibility engine covering 120+ vintage analog cameras and lenses (1950s–1990s).",
           impact: "Instant deterministic calculation with zero network dependency.",
           category: "Algorithms & Mobile"
         }
@@ -330,15 +372,12 @@ export const translations = {
       ]
     },
     cvCenter: {
-      sectionBadge: "Application Dossiers",
-      title: "Tailored CVs Download Center",
-      subtitle: "Versatile Unified Master Resume (Light & Dark Editions) plus laser-focused CV versions tailored to Swiss recruiters, hiring managers, and ATS compliance.",
-      downloadButton: "Download PDF",
-      previewButton: "Preview Online",
+      title: "CV Download",
+      subtitle: "Resume (Light & Dark Editions)",
       unifiedCard: {
-        badge: "Recommended · All-in-One",
-        title: "Unified Master CV — Systems, Data Analytics & Revenue Operations",
-        subtitle: "Comprehensive 360° dossier engineered to cover the complete scope of engineering, analytics, and commercial roles.",
+        badge: "PDF CV Available",
+        storageTag: "Download from Roger AWS-cave",
+        title: "Versatile Systems, Data Analytics & Revenue Operations",
         focusLabel: "Unified Core Scope:",
         focus: "Python/Jira/APIs Systems & Automation · SQL/ETL & Power BI Architecture · AI/NLP Datasets · Revenue Management & E-commerce.",
         summary: "Precision 2-page document with exact Swiss visual cohesion, provided in both Light Theme and Dark Theme PDF editions.",
@@ -346,42 +385,31 @@ export const translations = {
         downloadDark: "Dark Theme PDF",
         preview: "Interactive Preview",
         lightFile: "/cv/ROGER_GARCIA_PAGES_Unified_Resume_Light.pdf",
-        darkFile: "/cv/ROGER_GARCIA_PAGES_Unified_Resume_Dark.pdf"
-      },
-      cards: [
-        {
-          id: "tech-automation",
-          tag: "Tech & Ops",
-          title: "CV — Systems, Data & Automation",
-          file: "/cv/ROGER_GARCIA_PAGES_v1_Tech_Automation.pdf",
-          focusLabel: "Core Competencies:",
-          focus: "Python, Jira / ServiceNow, REST APIs, L3 Support, Cloud AWS/Supabase, Workflow Automation.",
-          summary: "Tailored for Automation Engineer, Systems Engineer, L3 Technical Support, or Operational Data Engineer roles."
-        },
-        {
-          id: "data-analytics",
-          tag: "Business Intelligence",
-          title: "CV — Senior Data Analyst & BI",
-          file: "/cv/ROGER_GARCIA_PAGES_v3_Data_Analytics.pdf",
-          focusLabel: "Core Competencies:",
-          focus: "Advanced SQL, Power BI, ETL, Data Quality, Operational KPIs, AI Datasets.",
-          summary: "Built for Data & Analytics teams seeking an autonomous Senior Analyst capable of translating raw data into executive decisions."
-        },
-        {
-          id: "revenue-business",
-          tag: "Commercial Strategy",
-          title: "CV — Revenue Management & E-commerce",
-          file: "/cv/ROGER_GARCIA_PAGES_v2_Revenue_Business.pdf",
-          focusLabel: "Core Competencies:",
-          focus: "Yield Management, Dynamic Pricing, SiteMinder, OTAs, Financial Forecasting, Commercial Analytics.",
-          summary: "Ideal for commercial directorates, hospitality groups, and e-commerce platforms seeking seasoned profitability leadership."
-        }
-      ]
+        darkFile: "/cv/ROGER_GARCIA_PAGES_Unified_Resume_Dark.pdf",
+        pillars: [
+          {
+            title: "1. Engineering & Ops",
+            skills: "Python, Groovy, REST APIs, Jira/ServiceNow, L3 Support, AWS/S3 Cloud."
+          },
+          {
+            title: "2. Data Analytics & BI",
+            skills: "Advanced SQL, ETL, Power BI (DAX), Pandas, Financial Modeling, KPIs."
+          },
+          {
+            title: "3. AI, NLP & Quality",
+            skills: "AI Datasets, Search Intent, Incident Analysis, Compliance, RCA."
+          },
+          {
+            title: "4. Revenue & E-com",
+            skills: "Dynamic Pricing, Yield Management, SiteMinder, OTAs, Forecasting."
+          }
+        ]
+      }
     },
     footer: {
       rights: "All rights reserved.",
       swissRomande: "Western Switzerland (Geneva · Lausanne · Vaud)",
-      legalStatus: "EU/EFTA Citizen · Western Switzerland Relocation May 2027",
+      legalStatus: "EU/EFTA Citizen · Western Switzerland Relocation February 2027",
       builtWith: "Engineered with Astro, TypeScript & Tailwind CSS following Swiss International Typographic principles.",
       privacyTitle: "Data Protection & Legal Compliance (Swiss FADP / nFADP & EU GDPR)",
       privacyNote: "This website strictly adheres to the Swiss Federal Act on Data Protection (FADP/nFADP) and the EU General Data Protection Regulation (GDPR). Zero third-party tracking cookies or advertising pixels are used. Access authorization tokens reside strictly in local session storage (sessionStorage) on your device and can be revoked at any time.",

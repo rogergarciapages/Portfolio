@@ -66,10 +66,10 @@ const t = translations[locale];
             {t.contact.phoneLabel}
           </div>
           <a
-            href="tel:+34646869653"
+            href="tel:+41783269722"
             class="text-sm font-semibold text-white hover:text-blue-400 dark:hover:text-sky-400 transition-colors"
           >
-            +34 646 86 96 53
+            +41 783 269 722
           </a>
         </div>
         <div class="mt-4 pt-3 border-t border-neutral-800/80 flex items-center justify-between">
@@ -78,7 +78,7 @@ const t = translations[locale];
             WhatsApp
           </span>
           <a
-            href="https://wa.me/34646869653"
+            href="https://wa.me/41783269722"
             target="_blank"
             rel="noopener noreferrer"
             class="text-xs font-mono text-blue-400 dark:text-sky-400 hover:underline transition-colors"
@@ -100,7 +100,7 @@ const t = translations[locale];
         </div>
         <div class="mt-4 pt-3 border-t border-neutral-800/80">
           <span class="text-xs font-mono text-blue-400 dark:text-sky-400">
-            Installation : Mai 2027
+            {locale === 'fr' ? 'Installation\u00A0: Février 2027' : 'Relocation: February 2027'}
           </span>
         </div>
       </div>
@@ -199,7 +199,7 @@ const t = translations[locale];
       </div>
 
       <div class="text-[11px] text-neutral-500 md:text-right">
-        Autorisation de travail UE/EFTA · Mobilité Suisse Romande Mai 2027
+        {t.footer.legalStatus}
       </div>
     </div>
 

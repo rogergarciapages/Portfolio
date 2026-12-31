@@ -30,28 +30,45 @@ const t = translations[locale];
       {t.projects.items.map((project) => (
         <article class="bg-swiss-surface dark:bg-slate-900 rounded-xl border border-swiss-border dark:border-slate-800 card-hover flex flex-col justify-between p-6 sm:p-7 shadow-swiss-card">
           <div>
-            <!-- Category and GitHub Action -->
+            <!-- Category and Action Links -->
             <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-neutral-100 dark:border-slate-800">
               <span class="font-mono text-xs font-semibold text-swiss-blue dark:text-sky-400 tracking-wide uppercase">
                 {project.category}
               </span>
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center text-xs font-mono text-swiss-secondary dark:text-slate-400 hover:text-swiss-blue dark:hover:text-sky-400 transition-colors group"
-                aria-label={`${t.projects.viewOnGithub} - ${project.title}`}
-              >
-                <span>GitHub</span>
-                <svg class="w-3.5 h-3.5 ml-1 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
+              <div class="flex items-center gap-3">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center text-xs font-mono font-semibold text-swiss-blue dark:text-sky-400 hover:underline transition-colors group"
+                    aria-label={`${t.projects.liveDemo} - ${project.title}`}
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>
+                    <span>{t.projects.liveDemo}</span>
+                    <svg class="w-3.5 h-3.5 ml-1 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                )}
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center text-xs font-mono text-swiss-secondary dark:text-slate-400 hover:text-swiss-blue dark:hover:text-sky-400 transition-colors group"
+                  aria-label={`${t.projects.viewOnGithub} - ${project.title}`}
+                >
+                  <span>GitHub</span>
+                  <svg class="w-3.5 h-3.5 ml-1 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
             </div>
 
             <!-- Project Title -->
             <h3 class="text-lg font-bold text-swiss-primary dark:text-white tracking-tight mb-3">
-              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-swiss-blue dark:hover:text-sky-400 transition-colors">
+              <a href={project.liveUrl || project.repoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-swiss-blue dark:hover:text-sky-400 transition-colors">
                 {project.title}
               </a>
             </h3>
@@ -64,9 +81,26 @@ const t = translations[locale];
 
           <div>
             <!-- Business/Engineering Impact Note -->
-            <div class="mb-5 p-3 rounded bg-neutral-50 dark:bg-slate-800/80 border border-neutral-200/80 dark:border-slate-750 text-xs font-sans text-swiss-primary dark:text-slate-200">
+            <div class="mb-4 p-3 rounded bg-neutral-50 dark:bg-slate-800/80 border border-neutral-200/80 dark:border-slate-750 text-xs font-sans text-swiss-primary dark:text-slate-200">
               <span class="font-semibold text-swiss-blue dark:text-sky-400 font-mono">Impact&nbsp;:</span> {project.impact}
             </div>
+
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mb-4 inline-flex items-center justify-between w-full px-3 py-2 rounded-lg bg-blue-50/70 dark:bg-sky-950/50 border border-blue-200/80 dark:border-sky-800/70 text-xs font-mono font-semibold text-swiss-blue dark:text-sky-300 hover:bg-blue-100/70 dark:hover:bg-sky-950/80 transition-colors group"
+              >
+                <span class="flex items-center gap-2 truncate">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
+                  <span class="truncate">{project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+                </span>
+                <svg class="w-3.5 h-3.5 ml-2 flex-shrink-0 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            )}
 
             <!-- Tech Stack Tags -->
             <div class="flex flex-wrap gap-1.5 pt-4 border-t border-neutral-100 dark:border-slate-800">
@@ -81,29 +115,196 @@ const t = translations[locale];
       ))}
     </div>
 
-    <!-- Self-hosted Analytics Showcase Banner -->
-    <div class="mt-10 p-5 rounded-xl bg-white dark:bg-slate-900 border border-swiss-border dark:border-slate-800 shadow-swiss-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-blue-50 dark:bg-sky-950/70 border border-blue-200 dark:border-sky-800 flex items-center justify-center text-swiss-blue dark:text-sky-400 flex-shrink-0">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
+    <!-- Featured Flagship Showcase: Sovereign Privacy-First Analytics Architecture -->
+    <article class="mt-10 relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-blue-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/30 border-2 border-swiss-blue/30 dark:border-sky-500/30 shadow-swiss-hover p-6 sm:p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left Column: Narrative, Capabilities & Stack -->
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div>
+            <!-- Top Badges -->
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-swiss-blue text-white shadow-swiss-sm">
+                {t.projects.analyticsShowcase.badge}
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                {t.projects.analyticsShowcase.compliancePill}
+              </span>
+            </div>
+
+            <!-- Title & Description -->
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-swiss-primary dark:text-white tracking-tight mb-3">
+              {t.projects.analyticsShowcase.title}
+            </h3>
+            <p class="text-sm sm:text-base text-swiss-secondary dark:text-slate-300 leading-relaxed mb-6">
+              {t.projects.analyticsShowcase.subtitle}
+            </p>
+
+            <!-- Key Capabilities -->
+            <ul class="space-y-3 mb-6">
+              {t.projects.analyticsShowcase.highlights.map((item) => (
+                <li class="flex items-start gap-3 p-3 rounded-lg bg-white/80 dark:bg-slate-800/70 border border-swiss-border/80 dark:border-slate-700/80">
+                  <span class="mt-0.5 w-5 h-5 rounded-md bg-blue-50 dark:bg-sky-950/80 border border-blue-200 dark:border-sky-800 flex items-center justify-center text-swiss-blue dark:text-sky-400 flex-shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <div class="text-xs leading-relaxed">
+                    <span class="font-mono font-bold text-swiss-primary dark:text-white">{item.label}</span>
+                    <span class="text-swiss-secondary dark:text-slate-300"> — {item.detail}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Tech Stack Tags -->
+          <div class="flex flex-wrap gap-1.5 pt-4 border-t border-swiss-border/80 dark:border-slate-800">
+            {t.projects.analyticsShowcase.tags.map((tag) => (
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-mono bg-neutral-100 dark:bg-slate-800 text-swiss-secondary dark:text-slate-300 border border-swiss-border/60 dark:border-slate-700">
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
-        <div>
-          <h4 class="text-xs font-mono font-bold text-swiss-primary dark:text-white uppercase tracking-wider">
-            {t.projects.analyticsBannerTitle}
-          </h4>
-          <p class="text-xs text-swiss-secondary dark:text-slate-400 mt-0.5">
-            {t.projects.analyticsBannerText}
-          </p>
+
+        <!-- Right Column: Framed Dashboard Screenshot with Lightbox Trigger -->
+        <div class="lg:col-span-6">
+          <figure class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl">
+            <!-- Browser Window Chrome -->
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+              </div>
+              <div class="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>umami.oncewerehumans.com</span>
+              </div>
+              <button
+                type="button"
+                id="open-analytics-lightbox-btn"
+                class="inline-flex items-center gap-1 text-[11px] font-mono text-sky-400 hover:text-sky-300 transition-colors focus:outline-none focus:ring-2 focus:ring-sky-400 rounded px-1.5 py-0.5"
+                aria-label={t.projects.analyticsShowcase.expandLabel}
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+                <span class="hidden sm:inline">{t.projects.analyticsShowcase.expandLabel}</span>
+              </button>
+            </div>
+
+            <!-- Interactive Screenshot Button -->
+            <button
+              type="button"
+              id="open-analytics-lightbox-img"
+              class="block w-full text-left relative group cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+              aria-label={t.projects.analyticsShowcase.expandLabel}
+            >
+              <img
+                src="/images/umami-analytics-dashboard.png"
+                alt={t.projects.analyticsShowcase.screenshotAlt}
+                width="1171"
+                height="992"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.015]"
+              />
+              <span class="pointer-events-none absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/20 transition-colors flex items-end justify-end p-3">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700 text-[11px] font-mono text-white shadow-lg">
+                  <svg class="w-3.5 h-3.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                  </svg>
+                  {t.projects.analyticsShowcase.expandLabel}
+                </span>
+              </span>
+            </button>
+
+            <figcaption class="px-4 py-2.5 bg-slate-900/95 border-t border-slate-800 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+              <span>{t.projects.analyticsShowcase.screenshotCaption}</span>
+              <span class="text-emerald-400">Live</span>
+            </figcaption>
+          </figure>
         </div>
+
       </div>
-      
-      <div class="flex items-center gap-2 font-mono text-xs text-swiss-muted dark:text-slate-400 flex-shrink-0">
-        <span class="px-2 py-1 rounded bg-neutral-100 dark:bg-slate-800 border border-swiss-border dark:border-slate-700">umami-fork</span>
-        <span class="px-2 py-1 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Zero Cookies</span>
-      </div>
-    </div>
+    </article>
 
   </div>
+
+  <!-- Native Modal Lightbox Dialog for Analytics Dashboard Screenshot -->
+  <dialog
+    id="analytics-lightbox"
+    {...({ closedby: 'any' } as any)}
+    aria-labelledby="analytics-lightbox-title"
+    class="m-auto w-[94vw] max-w-6xl max-h-[92vh] p-0 bg-slate-950 text-white rounded-2xl border border-slate-700 shadow-2xl overflow-hidden"
+  >
+    <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900 border-b border-slate-800">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0"></span>
+        <h1 id="analytics-lightbox-title" class="text-xs sm:text-sm font-mono font-semibold text-white truncate">
+          {t.projects.analyticsShowcase.title}
+        </h1>
+      </div>
+      <form method="dialog">
+        <button
+          type="submit"
+          autofocus
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-sky-400"
+          aria-label={t.projects.analyticsShowcase.closeLabel}
+        >
+          <span>{t.projects.analyticsShowcase.closeLabel}</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="p-3 sm:p-4 overflow-auto max-h-[calc(92vh-3.5rem)] flex justify-center bg-slate-950">
+      <img
+        src="/images/umami-analytics-dashboard.png"
+        alt={t.projects.analyticsShowcase.screenshotAlt}
+        width="1171"
+        height="992"
+        loading="lazy"
+        fetchpriority="low"
+        decoding="async"
+        class="w-full h-auto rounded-lg border border-slate-800"
+      />
+    </div>
+  </dialog>
 </section>
+
+<script>
+  const lightbox = document.getElementById('analytics-lightbox') as HTMLDialogElement | null;
+  const openLightboxBtn = document.getElementById('open-analytics-lightbox-btn');
+  const openLightboxImg = document.getElementById('open-analytics-lightbox-img');
+
+  const openLightbox = () => {
+    if (lightbox && !lightbox.open) {
+      lightbox.showModal();
+    }
+  };
+
+  openLightboxBtn?.addEventListener('click', openLightbox);
+  openLightboxImg?.addEventListener('click', openLightbox);
+
+  // Fallback for browsers without native dialog closedby="any" support
+  if (lightbox && !('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutside = (e: PointerEvent, dialog: HTMLDialogElement) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    lightbox.addEventListener('pointerdown', (e) => {
+      pressedOutside = isOutside(e, lightbox);
+    });
+    lightbox.addEventListener('pointerup', (e) => {
+      if (pressedOutside && isOutside(e, lightbox)) {
+        lightbox.close();
+      }
+    });
+  }
+</script>
